@@ -31,8 +31,12 @@ def main(args=None):
             node.get_logger().info('Waiting for /move_command...')
 
         map_response = call_service(node, map_client, GetMap.Request())
-        path = shortest_path(map_response.occupancy_grid_flattened,
-                             map_response.occupancy_grid_shape)
+        try:
+            path = shortest_path(map_response.occupancy_grid_flattened,
+                                 map_response.occupancy_grid_shape)
+        except ValueError as error:
+            node.get_logger().error(str(error))
+            return
         if path is None:
             node.get_logger().error('No path to the target')
             return

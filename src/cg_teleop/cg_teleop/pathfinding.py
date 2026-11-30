@@ -23,8 +23,10 @@ def shortest_path(flattened_map, shape):
               if grid[row][col] == 'r']
     targets = [(row, col) for row in range(rows) for col in range(cols)
                if grid[row][col] == 't']
-    if len(starts) != 1 or len(targets) != 1:
-        raise ValueError('Map must have exactly one robot and one target')
+    if len(starts) != 1:
+        raise ValueError('Map must have exactly one robot')
+    if len(targets) != 1:
+        raise ValueError('Target not found. Restart or reset the maze before running again')
 
     start, target = starts[0], targets[0]
     queue = deque([start])
